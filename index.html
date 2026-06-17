@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Brewpie</title>
+    <meta name="description" content="Experience the ultimate fusion of modern luxury and artisan coffee.">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+.hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            background: linear-gradient(rgba(11, 11, 11, 0.7), rgba(11, 11, 11, 0.9)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+        .hero-content {
+            max-width: 900px;
+            z-index: 10;
+        }
+        .hero-title {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            animation: fadeIn 1s ease;
+            letter-spacing: 2px;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 3.5rem;
+            color: var(--gold);
+            animation: fadeIn 1.5s ease;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .section {
+            padding: 7rem 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        .menu-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .menu-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease;
+        }
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+        .menu-item h3 {
+            color: var(--cream);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+        .menu-item p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: auto;
+            background: rgba(200, 155, 60, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(11, 11, 11, 0.95), transparent 70%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-title {
+            color: var(--cream);
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover .gallery-title {
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 5rem;
+            background: linear-gradient(to top, rgba(11,11,11,1), rgba(11,11,11,0.5));
+        }
+        .hidden-admin-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(200, 155, 60, 0.1);
+            border: 1px solid rgba(200, 155, 60, 0.3);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+        .hidden-admin-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark-1);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(200, 155, 60, 0.4);
+        }
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            border: 1px solid var(--glass-border);
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: inset 0 0 50px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+        @media (max-width: 900px) {
+            .about-split {
+                grid-template-columns: 1fr;
+            }
+            .hero-title { font-size: 3.5rem; }
+        }
+</style>
+</head>
+<body>
+
+    <nav class="navbar-container">
+        <div class="navbar">
+            <div class="nav-brand" id="navCafeName">Cafe Brewpie</div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="customer.html"><i class="far fa-user"></i> Account</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">Cafe Brewpie</h1>
+            <p class="hero-subtitle" id="heroDesc">Experience the ultimate fusion of modern luxury and artisan coffee.</p>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+                <a href="#about" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <div class="section-header glass-card" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+                <h2 class="title">Signature Collection</h2>
+                <p class="subtitle">A sneak peek at our finest creations</p>
+            </div>
+            <div class="menu-grid" id="previewMenu">
+                <!-- Injected via JS -->
+            </div>
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="menu.html" class="btn btn-outline">View Full Menu</a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="section" id="about">
+            <div class="about-split glass-card">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Barista pouring coffee">
+                </div>
+                <div>
+                    <h2 class="title" style="text-align: left; font-size: 3rem;">The Art of Coffee</h2>
+                    <p class="subtitle" style="text-align: left; margin-bottom: 1.5rem;">Our story of passion and flavor</p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-main); margin-bottom: 1.5rem;">
+                        Founded in the heart of the city, our cafe brings together the finest artisan coffee blends and an atmosphere of pure luxury. Our journey started with a simple belief: that every cup of coffee should be an experience.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 2.5rem;">
+                        We source our beans globally and roast them locally, ensuring every pour is crafted to perfection. Step into our world, relax in our elegant space, and indulge in the finest brews available.
+                    </p>
+                    <div style="display: flex; gap: 3rem;">
+                        <div>
+                            <h3 style="color: var(--gold); font-size: 2.5rem; font-family: var(--font-body); margin-bottom: 0.5rem;">15+</h3>
+                            <p style="color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">Single Origins</p>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--gold); font-size: 2.5rem; font-family: var(--font-body); margin-bottom: 0.5rem;">Top 5</h3>
+                            <p style="color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">City Cafe Award</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section" id="gallery">
+            <div class="section-header glass-card" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+                <h2 class="title">Visual Aesthetics</h2>
+                <p class="subtitle">Step into elegance</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item glass-card" style="padding: 0; border: none;">
+                    <img src="https://images.unsplash.com/photo-1559925313-b64563d14648?auto=format&fit=crop&w=600&q=80" alt="Coffee pouring">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Artisan Pours</h3>
+                    </div>
+                </div>
+                <div class="gallery-item glass-card" style="padding: 0; border: none;">
+                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=600&q=80" alt="Cafe Interior">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Luxury Ambiance</h3>
+                    </div>
+                </div>
+                <div class="gallery-item glass-card" style="padding: 0; border: none;">
+                    <img src="https://images.unsplash.com/photo-1495474472207-464a8d9cb902?auto=format&fit=crop&w=600&q=80" alt="Coffee Beans">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Premium Beans</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="section" id="reviews">
+            <div class="section-header glass-card" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+                <h2 class="title">Guest Experiences</h2>
+                <p class="subtitle">What our patrons are saying</p>
+            </div>
+            <div class="menu-grid">
+                <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; position: relative;">
+                    <i class="fas fa-quote-left" style="position: absolute; top: 1.5rem; left: 1.5rem; color: rgba(200, 155, 60, 0.1); font-size: 3rem;"></i>
+                    <div style="color: var(--gold); font-size: 1.2rem; z-index: 1;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; font-size: 1.05rem; z-index: 1;">"The best coffee I've ever had. Their signature mocha is an absolute masterpiece of flavor!"</p>
+                    <h4 style="margin-top: auto; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">— Sarah J.</h4>
+                </div>
+                <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; position: relative;">
+                    <i class="fas fa-quote-left" style="position: absolute; top: 1.5rem; left: 1.5rem; color: rgba(200, 155, 60, 0.1); font-size: 3rem;"></i>
+                    <div style="color: var(--gold); font-size: 1.2rem; z-index: 1;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; font-size: 1.05rem; z-index: 1;">"An incredible atmosphere with beautiful dark modern aesthetics and flawless service. Highly recommended."</p>
+                    <h4 style="margin-top: auto; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">— Michael T.</h4>
+                </div>
+                <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; position: relative;">
+                    <i class="fas fa-quote-left" style="position: absolute; top: 1.5rem; left: 1.5rem; color: rgba(200, 155, 60, 0.1); font-size: 3rem;"></i>
+                    <div style="color: var(--gold); font-size: 1.2rem; z-index: 1;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p style="font-style: italic; font-size: 1.05rem; z-index: 1;">"Great pastries and an excellent online ordering system. Makes picking up my morning brew a seamless experience."</p>
+                    <h4 style="margin-top: auto; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">— Emily R.</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="section-header glass-card" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+                <h2 class="title">Get In Touch</h2>
+                <p class="subtitle">We'd love to hear from you</p>
+            </div>
+            <div class="glass-card" style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; align-items: center; padding: 4rem;">
+                <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div style="width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, rgba(200, 155, 60, 0.2), rgba(111, 78, 55, 0.2)); border: 1px solid rgba(200, 155, 60, 0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--cream); margin-bottom: 0.3rem; font-size: 1.1rem;">Location</h4>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Near Durga Maidan<br>Gamharia , 832108 </p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div style="width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, rgba(200, 155, 60, 0.2), rgba(111, 78, 55, 0.2)); border: 1px solid rgba(200, 155, 60, 0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--cream); margin-bottom: 0.3rem; font-size: 1.1rem;">Phone</h4>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">+91 950****004</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div style="width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, rgba(200, 155, 60, 0.2), rgba(111, 78, 55, 0.2)); border: 1px solid rgba(200, 155, 60, 0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--cream); margin-bottom: 0.3rem; font-size: 1.1rem;">Email</h4>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;" id="contactEmailDisplay">Vikashkumarbind76@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="contactForm" style="background: rgba(11, 11, 11, 0.6); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(200, 155, 60, 0.15); box-shadow: inset 0 5px 15px rgba(0,0,0,0.8);">
+                    <div class="form-group">
+                        <input type="text" name="contactName" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="contactEmail" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="contactMessage" class="form-control" placeholder="Your Message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    <p id="contactMsg" style="text-align: center; margin-top: 1.5rem; color: #4dd872; font-weight: 500;"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <h3 class="title" id="footerCafeName" style="font-size: 2rem; margin-bottom: 0.5rem;">Cafe Brewpie</h3>
+            <p class="subtitle" style="font-size: 0.9rem; margin-bottom: 2rem;">The finest coffee and aesthetics in town.</p>
+            <div style="margin: 2rem 0; display: flex; justify-content: center; gap: 1.5rem;">
+                <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1);"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1);"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1);"><i class="fab fa-twitter fa-lg"></i></a>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">&copy; <script>
+document.write(new Date().getFullYear())</script> Cafe Brewpie. All Rights Reserved.</p>
+            <button class="hidden-admin-btn" onclick="document.getElementById('adminModal').classList.add('active')" title="Admin Login">
+                <i class="fas fa-lock"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-content glass-card" style="padding: 3rem;">
+            <button class="modal-close" onclick="document.getElementById('adminModal').classList.remove('active')">&times;</button>
+            <h2 class="title" style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">Admin Access</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label">Admin Email</label>
+                    <input type="email" id="adminEmailInput" name="adminEmailInput" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="adminPassInput" name="adminPassInput" class="form-control" required>
+                    <div style="text-align: right; margin-top: 0.8rem;">
+                        <a href="#" id="forgotAdminPassLink" style="font-size: 0.85rem; color: var(--gold);">Forgot Password?</a>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+                <p id="adminLoginMsg" style="color: #ff6b6b; margin-top: 1rem; text-align: center;"></p>
+            </form>
+
+            <form id="adminForgotForm" style="display: none;">
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Enter your admin email to reset your password.</p>
+                <div class="form-group">
+                    <label class="form-label">Admin Email</label>
+                    <input type="email" id="forgotAdminEmailInput" name="forgotAdminEmailInput" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Reset Password</button>
+                <p id="adminForgotMsg" style="margin-top: 1rem; text-align: center;"></p>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <a href="#" id="backToAdminLoginLink" style="font-size: 0.9rem; color: var(--text-muted); border-bottom: 1px solid transparent; transition: border-color 0.3s ease;">Back to Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = CafeAdmin.getData();
+            
+            // Set dynamic text
+            document.getElementById('navCafeName').textContent = data.settings.cafeName;
+            document.getElementById('heroTitle').textContent = data.settings.cafeName;
+            document.getElementById('footerCafeName').textContent = data.settings.cafeName;
+            document.getElementById('heroDesc').textContent = data.settings.heroText;
+            
+            const contactDisplay = document.getElementById('contactEmailDisplay');
+            if(contactDisplay && data.settings.contactEmail) {
+                contactDisplay.textContent = data.settings.contactEmail;
+            }
+
+            // Load Preview Menu (first 3 items)
+            const previewContainer = document.getElementById('previewMenu');
+            data.menu.slice(0, 3).forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'menu-item glass-card';
+                el.style.padding = '2rem';
+                el.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <div class="price">${CafeAdmin.formatPrice(item.price)}</div>
+                `;
+                previewContainer.appendChild(el);
+            });
+
+            // Handle Admin Login
+            document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('adminEmailInput').value;
+                const pass = document.getElementById('adminPassInput').value;
+                if (CafeAdmin.adminLogin(email, pass)) {
+                    window.location.href = 'admin.html';
+                } else {
+                    document.getElementById('adminLoginMsg').textContent = 'Invalid email or password.';
+                }
+            });
+
+            // Forgot Password Toggle
+            document.getElementById('forgotAdminPassLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('adminLoginForm').style.display = 'none';
+                document.getElementById('adminForgotForm').style.display = 'block';
+                document.querySelector('#adminModal .title').textContent = 'Reset Password';
+                document.getElementById('adminForgotMsg').textContent = '';
+            });
+
+            document.getElementById('backToAdminLoginLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('adminForgotForm').style.display = 'none';
+                document.getElementById('adminLoginForm').style.display = 'block';
+                document.querySelector('#adminModal .title').textContent = 'Admin Access';
+                document.getElementById('adminLoginMsg').textContent = '';
+            });
+
+            // Handle Forgot Password Submit
+            document.getElementById('adminForgotForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('forgotAdminEmailInput').value;
+                if (CafeAdmin.resetAdminPassword(email)) {
+                    document.getElementById('adminForgotMsg').style.color = '#4dd872';
+                    document.getElementById('adminForgotMsg').textContent = 'Success! Password reset to: Vikash2005';
+                } else {
+                    document.getElementById('adminForgotMsg').style.color = '#ff6b6b';
+                    document.getElementById('adminForgotMsg').textContent = 'Email does not match admin records.';
+                }
+            });
+
+            // Handle Contact Form
+            document.getElementById('contactForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msg = document.getElementById('contactMsg');
+                msg.textContent = 'Message sent successfully!';
+                e.target.reset();
+                setTimeout(() => msg.textContent = '', 3000);
+            });
+
+            // Sticky Navbar Logic
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('.navbar-container');
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+            
+            // Footer hover states for socials
+            document.querySelectorAll('footer a').forEach(a => {
+                a.addEventListener('mouseenter', function() {
+                    this.style.background = 'var(--gold)';
+                    this.style.color = 'var(--bg-dark-1)';
+                });
+                a.addEventListener('mouseleave', function() {
+                    this.style.background = 'rgba(255,255,255,0.05)';
+                    this.style.color = 'var(--text-main)';
+                });
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Brewpie</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+.category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark-1);
+            border-color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        .menu-item h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+        }
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        /* Slide-out Cart */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1050;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--glass-border);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+        }
+        .cart-panel.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .cart-item-info h4 {
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+        }
+        .cart-item-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .cart-remove {
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .cart-footer {
+            padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.2);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Cart Toggle Button */
+        .cart-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: var(--bg-dark-1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .cart-toggle:hover {
+            transform: scale(1.1);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+</style>
+</head>
+<body>
+
+    <nav class="navbar-container">
+        <div class="navbar">
+            <div class="nav-brand" id="navCafeName">Cafe Brewpie</div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="customer.html"><i class="far fa-user"></i> Account</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container pt-nav" style="padding-bottom: 5rem;">
+        <h1 class="title" style="text-align: center; margin-bottom: 2rem;">Our Menu</h1>
+        
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Coffee">Coffee</button>
+            <button class="filter-btn" data-category="Pastry">Pastry</button>
+            <button class="filter-btn" data-category="Cake">Cake</button>
+            <button class="filter-btn" data-category="Chocolate">Chocolate</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Populated via JS -->
+        </div>
+    </main>
+
+    <!-- Cart Toggle -->
+    <div class="cart-toggle" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <div class="cart-badge" id="cartBadge">0</div>
+    </div>
+
+    <!-- Slide-out Cart -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2 class="title" style="margin: 0;">Your Cart</h2>
+            <button class="modal-close" style="position: static;" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Cart items go here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalAmount">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content glass-card">
+            <button class="modal-close" onclick="closeCheckout()">&times;</button>
+            <h2 class="title" style="text-align: center;">Checkout</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem;">Payment Method: <strong>Cash on Pickup</strong></p>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="chkName" name="chkName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="chkEmail" name="chkEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" id="chkPhone" name="chkPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Order Notes (Optional)</label>
+                    <textarea id="chkNotes" name="chkNotes" class="form-control" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+                <p id="chkMsg" style="margin-top: 1rem; text-align: center; color: #28a745;"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+let allMenuItems = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = CafeAdmin.getData();
+            document.getElementById('navCafeName').textContent = data.settings.cafeName;
+            allMenuItems = data.menu;
+            
+            renderMenu(allMenuItems);
+            updateCartUI();
+
+            // Setup filters
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    const cat = e.target.getAttribute('data-category');
+                    if (cat === 'All') {
+                        renderMenu(allMenuItems);
+                    } else {
+                        renderMenu(allMenuItems.filter(item => item.category === cat));
+                    }
+                });
+            });
+
+            // Handle Checkout Submit
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const customerDetails = {
+                    name: document.getElementById('chkName').value,
+                    email: document.getElementById('chkEmail').value,
+                    phone: document.getElementById('chkPhone').value
+                };
+                const notes = document.getElementById('chkNotes').value;
+
+                const res = CafeAdmin.placeOrder(customerDetails, notes);
+                if (res.success) {
+                    document.getElementById('chkMsg').textContent = 'Order placed successfully! ID: ' + res.orderId;
+                    updateCartUI();
+                    setTimeout(() => {
+                        closeCheckout();
+                        window.location.href = 'customer.html';
+                    }, 2000);
+                } else {
+                    document.getElementById('chkMsg').style.color = '#ff6b6b';
+                    document.getElementById('chkMsg').textContent = res.message;
+                }
+            });
+        });
+
+        function renderMenu(items) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            items.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'menu-item glass-card';
+                el.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <div class="menu-item-footer">
+                        <span class="price">${CafeAdmin.formatPrice(item.price)}</span>
+                        <button class="btn btn-outline" onclick='addToCartById(${item.id})' style="padding: 0.4rem 1rem; font-size: 0.8rem;">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function addToCartById(id) {
+            const item = allMenuItems.find(i => i.id === id);
+            if (item) {
+                CafeAdmin.addToCart(item);
+                updateCartUI();
+                toggleCart(); // Show cart when item added
+            }
+        }
+
+        function removeFromCartUI(id) {
+            CafeAdmin.removeFromCart(id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cart = CafeAdmin.getCart();
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const totalEl = document.getElementById('cartTotalAmount');
+            
+            badge.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">Your cart is empty.</p>';
+                totalEl.textContent = CafeAdmin.formatPrice(0);
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const el = document.createElement('div');
+                el.className = 'cart-item';
+                el.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${CafeAdmin.formatPrice(item.price)} x ${item.quantity}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-weight: 600;">${CafeAdmin.formatPrice(itemTotal)}</span>
+                        <button class="cart-remove" onclick="removeFromCartUI(${item.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+            
+            totalEl.textContent = CafeAdmin.formatPrice(total);
+        }
+
+        function toggleCart() {
+            document.getElementById('cartPanel').classList.toggle('open');
+        }
+
+        function openCheckout() {
+            const cart = CafeAdmin.getCart();
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            toggleCart(); // Close cart
+            
+            // Pre-fill user data if logged in
+            const customer = CafeAdmin.getCurrentCustomer();
+            if (customer) {
+                document.getElementById('chkName').value = customer.name;
+                document.getElementById('chkEmail').value = customer.email;
+                document.getElementById('chkPhone').value = customer.phone;
+            }
+            
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+            document.getElementById('chkMsg').textContent = '';
+            document.getElementById('checkoutForm').reset();
+        }
+</script>
+</body>
+</html>
